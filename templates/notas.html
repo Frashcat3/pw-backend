@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Boletim da Turma</h1>   
+    <table border="1" cellpading="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Estudante</th>
+                <th>Nota 1</th>
+                <th>Nota 2</th>
+                <th>Média</th>
+                <th>Situação</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for registro in boletim %}
+                {% set media = (registro.nota1 + registro.nota2) / 2 %}
+                <tr>
+                    <td>{{ registro.estudante }}</td>
+                    <td>{{ "%.1f"|format(registro.nota2) }}</td>
+                    <td><strong>{{ "%.1f"|format(media) }}</strong></td>
+                    <td>
+                        {% if media >= 7.0 %}
+                            <span style="color: green;">Aprovado</span>
+                        {% if media >= 5.0 %}
+                            <span style="color: orange;">Recuperação</span>
+                        {% else %}
+                            <span style="color: red;">Reprovado</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
