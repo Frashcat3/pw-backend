@@ -1,72 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Alunos</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-    
-    <h1>Formulário de Cadastro</h1>
-    {% if erro %}
-        <p class="erro">{{ erro }}</p>
-    {% endif %}
+{% extends "base.html" %}
 
-    <form method="POST" action="/cadastro">
+{% block titulo %}Cadastro{% endblock %}
+
+{% block conteudo %}
+    <h1>Cadastro de Alunos</h1>
+
+    <form method="POST" action="/cadastro" class="formulario">
         <div class="campo">
-            <label for="nome"><strong>Nome:</strong></label>
+            <label for="nome">Nome Completo:</label>
             <br><br>
-            <input type="text" id="nome" name="nome" required>  
+            <input type="text" id="nome" name="nome" required placeholder="Seu nome">
         </div>
         <div class="campo">
-            <label for="email"><strong>Email:</strong></label>
+            <label for="email">Email:</label>
             <br><br>
-            <input type="email" id="email" name="email" required>
+            <input type="email" id="email" name="email" required placeholder="email@..">
         </div>
         <div class="campo">
-            <label for="idade"><strong>Idade:</strong></label>
+            <label for="idade">Idade:</label>
             <br><br>
-            <input type="number" id="idade" name="idade" min="14" max="99" required>
+            <input type="number" id="idade" name="idade" required min="14" max="99">
         </div>
-        <div class="campo">
-            <label for="curso"><strong>Curso:</strong></label>
-            <br><br>
-            <select name="curso" id="curso">
-                <option value="web">Programação Web</option>
-                <option value="ia">Inteligência Artificial</option>
-                <option value="design">Design</option>
-            </select>
-        </div>
-        <button type="submit">Cadastrar</button>
     </form>
-
-    <h2>Cadastros Realizados ({{ cadastros|length }})</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Email</th>
-                <th>Idade</th>
-                <th>Curso</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in cadastros %}
-                <tr>
-                    <td>{{ item.nome }}</td>
-                    <td>{{ item.email }}</td>
-                    <td>{{ item.idade }}</td>
-                    <td>{{ item.curso }}</td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="4">Nenhum cadastro realizado ainda.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-</body>
-</html>
