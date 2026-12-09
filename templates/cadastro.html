@@ -21,4 +21,14 @@
             <br><br>
             <input type="number" id="idade" name="idade" required min="14" max="99">
         </div>
+        <div class="campo">
+            <label for="curso">Curso:</label>
+            <select name="curso" id="curso">
+                <option value="web">Programação Web</option>
+                <option value="ia">Inteligência Artifical</option>
+                <option value="design">Design</option>
+            </select>
+        </div>
+        <button type="submit" class="btn-enviar">Cadastrar</button>
     </form>
+{% endblock %}

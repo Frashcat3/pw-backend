@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block titulo %}Resultado{% endblock %}
+
+{% block conteudo %}
+    <h1>Cadsatro Realizado!</h1>
+
+    <div class="card">
+        <p><b>Nome:</b>{{ nome }}</p>
+        <p><b>Email:</b>{{ email }}</p>
+        <p><b>Idade:</b>{{ idade }} anos</p>
+        <p><b>Curso:</b>{{ curso }}</p>
+    </div>
+
+    <a href="/cadastro" class="btn-voltar">Novo Cadastro</a>
+{% endblock %}
